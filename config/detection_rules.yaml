@@ -1,0 +1,56 @@
+rules:
+  kerberoast:
+    enabled: true
+    severity_base: High
+    ignore_disabled_accounts: true
+
+  asrep_roast:
+    enabled: true
+    severity_base: High
+
+  unconstrained_delegation:
+    enabled: true
+    severity_base: Critical
+    exclude_domain_controllers: true
+
+  constrained_delegation:
+    enabled: true
+    severity_base: Medium
+
+  rbcd:
+    enabled: true
+    severity_base: High
+
+  dangerous_acl:
+    enabled: true
+    rights:
+      GenericAll: Critical
+      GenericWrite: High
+      WriteDacl: High
+      WriteOwner: High
+      Owns: High
+      User-Force-Change-Password: Critical
+      DCSync: Critical
+
+  privileged_group_membership:
+    enabled: true
+    privileged_groups:
+      - "Domain Admins"
+      - "Enterprise Admins"
+      - "Schema Admins"
+      - "Administrators"
+      - "Account Operators"
+      - "Backup Operators"
+      - "Print Operators"
+      - "Server Operators"
+    severity_base: Medium
+
+  inactive_privileged_accounts:
+    enabled: true
+    inactive_days: 90
+    severity_base: Low
+
+  password_policy:
+    enabled: true
+    min_length_recommended: 14
+    max_age_recommended_days: 90

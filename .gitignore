@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+data/*.db
+data/*.json
+!examples/sample_domain.json
+.env
+reports/
+*.log

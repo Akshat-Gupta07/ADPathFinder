@@ -1,0 +1,28 @@
+# ADPathFinder runtime settings
+ldap:
+  port: 389
+  ldaps_port: 636
+  use_ssl: false
+  timeout_seconds: 10
+  page_size: 500
+  auth_method: simple      # simple | ntlm | kerberos
+  receive_timeout: 15
+
+scope:
+  authorized_domain: null
+  allow_cross_domain: false
+
+analysis:
+  inactive_days_threshold: 90
+  max_path_length: 8
+  max_paths_per_target: 15
+
+logging:
+  level: INFO
+  redact_secrets: true
+  log_file: null
+
+reporting:
+  default_format: html
+  company_name: "Authorized Assessment Client"
+  assessor_name: "ADPathFinder"

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Active Directory Security Assessment — {{ domain_name }}</title>
+<style>
+  :root {
+    --critical: #dc2626; --high: #ea580c; --medium: #d97706;
+    --low: #0284c7; --info: #64748b;
+    --bg: #0b1220; --panel: #151f32; --panel2: #1b2740;
+    --text: #e6edf7; --muted: #93a2bb; --accent: #38bdf8; --border: #253347;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", -apple-system, Roboto, sans-serif;
+    background: var(--bg); color: var(--text); margin: 0; line-height: 1.55;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .cover {
+    padding: 64px 48px 40px; border-bottom: 4px solid var(--accent);
+    background: linear-gradient(135deg, var(--panel2), var(--bg));
+  }
+  .cover .label { color: var(--accent); letter-spacing: 2px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+  .cover h1 { margin: 10px 0 6px; font-size: 2rem; }
+  .cover .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+  .cover .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 900px; }
+  .cover .meta-grid div { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+  .cover .meta-grid .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .cover .meta-grid .v { font-size: 1rem; font-weight: 600; margin-top: 2px; }
+  .confidential { display: inline-block; margin-top: 20px; font-size: 0.75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; }
+
+  main { max-width: 1140px; margin: 0 auto; padding: 0 48px 64px; }
+  section { margin-top: 48px; }
+  h2 { font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 18px; }
+  h3 { font-size: 1.05rem; }
+
+  nav.toc { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px 26px; margin-top: 32px; }
+  nav.toc h2 { border: none; margin-bottom: 10px; font-size: 1.1rem; }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; }
+  nav.toc li { margin-bottom: 6px; break-inside: avoid; }
+
+  .exec-summary p { color: #cbd5e1; max-width: 850px; }
+  .stat-row { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0; }
+  .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; min-width: 110px; text-align: center; }
+  .stat-card .n { font-size: 1.9rem; font-weight: 700; }
+  .stat-card .l { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  .sev-Critical { color: var(--critical); } .sev-High { color: var(--high); }
+  .sev-Medium { color: var(--medium); } .sev-Low { color: var(--low); } .sev-Informational { color: var(--info); }
+  .bg-Critical { background: var(--critical); } .bg-High { background: var(--high); }
+  .bg-Medium { background: var(--medium); } .bg-Low { background: var(--low); } .bg-Informational { background: var(--info); }
+
+  .dist-chart { margin: 24px 0; }
+  .dist-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .dist-row .label { width: 110px; font-size: 0.85rem; text-align: right; flex-shrink: 0; }
+  .dist-row .bar-track { flex: 1; background: rgba(255,255,255,0.04); border-radius: 4px; height: 20px; overflow: hidden; }
+  .dist-row .bar-fill { height: 100%; border-radius: 4px; min-width: 2px; transition: width 0.3s; }
+  .dist-row .count { width: 32px; font-weight: 700; font-size: 0.85rem; }
+
+  table.remediation { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  table.remediation th { text-align: left; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); padding: 8px 10px; }
+  table.remediation td { padding: 10px; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: top; }
+  table.remediation tr:hover td { background: rgba(255,255,255,0.02); }
+  .sev-pill { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; color: #0b1220; }
+
+  .path-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; }
+  .path-card .path-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+  .path-card .path-title { font-weight: 700; font-size: 1.02rem; }
+  .path-score { font-weight: 700; font-size: 0.95rem; }
+  .path-diagram { display: flex; align-items: stretch; flex-wrap: wrap; gap: 0; margin: 18px 0; }
+  .path-node { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; }
+  .path-node.source { border-color: var(--accent); }
+  .path-node.dest { border-color: var(--critical); }
+  .path-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 10px; min-width: 120px; }
+  .path-arrow .rel { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; color: #0b1220; margin-bottom: 2px; white-space: nowrap; }
+  .path-arrow .line { width: 100%; height: 2px; background: var(--border); position: relative; }
+  .path-arrow .line::after { content: "▶"; position: absolute; right: -4px; top: -7px; color: var(--border); font-size: 0.7rem; }
+  .path-evidence { font-size: 0.82rem; color: var(--muted); margin-top: 10px; border-left: 2px solid var(--border); padding-left: 12px; }
+  .path-evidence li { margin-bottom: 4px; }
+  .path-explanation { margin-top: 12px; font-size: 0.88rem; color: #cbd5e1; }
+
+  .finding-card { background: var(--panel); border-left: 4px solid var(--accent); border-radius: 6px; padding: 18px 22px; margin-bottom: 16px; scroll-margin-top: 20px; }
+  .finding-card.Critical { border-color: var(--critical); } .finding-card.High { border-color: var(--high); }
+  .finding-card.Medium { border-color: var(--medium); } .finding-card.Low { border-color: var(--low); }
+  .finding-card.Informational { border-color: var(--info); }
+  .finding-card h3 { margin: 0 0 8px; }
+  .badge-row { margin-bottom: 10px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 0.72rem; font-weight: 600; margin-right: 6px; background: rgba(255,255,255,0.07); color: var(--text); }
+  .finding-card dl { margin: 10px 0; }
+  .finding-card dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-top: 10px; }
+  .finding-card dd { margin: 4px 0 0; }
+  .finding-card ul.evidence { font-size: 0.85rem; color: var(--muted); margin: 4px 0 0; padding-left: 18px; }
+  code { background: #0a0f1c; padding: 1px 6px; border-radius: 4px; font-size: 0.88em; }
+
+  .methodology p, .limitations li { color: #cbd5e1; font-size: 0.9rem; }
+  .limitations ul { padding-left: 20px; }
+  .limitations li { margin-bottom: 8px; }
+
+  footer { color: var(--muted); font-size: 0.78rem; padding: 28px 48px; border-top: 1px solid var(--border); margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="label">Active Directory Security Assessment</div>
+  <h1>Attack Path &amp; Privilege Escalation Analysis</h1>
+  <div class="subtitle">{{ domain_name }}</div>
+  <div class="meta-grid">
+    <div><div class="k">Prepared for</div><div class="v">{{ company_name }}</div></div>
+    <div><div class="k">Assessor</div><div class="v">{{ assessor_name }}</div></div>
+    <div><div class="k">Directory snapshot</div><div class="v">{{ collected_at }}</div></div>
+    <div><div class="k">Report generated</div><div class="v">{{ report_generated_at }}</div></div>
+  </div>
+  <div class="confidential">CONFIDENTIAL — for the intended recipient only</div>
+</div>
+
+<main>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#exec-summary">Executive Summary</a></li>
+    <li><a href="#attack-paths">Attack Paths</a> ({{ total_paths }})</li>
+    <li><a href="#remediation-priority">Remediation Priority</a></li>
+    <li><a href="#findings">Technical Findings</a> ({{ total_findings }})</li>
+    <li><a href="#methodology">Methodology &amp; Scoring</a></li>
+    <li><a href="#limitations">Assessment Limitations</a></li>
+  </ol>
+</nav>
+
+<section id="exec-summary" class="exec-summary">
+  <h2>Executive Summary</h2>
+  <p>
+    This report presents the results of an authorized, read-only Active Directory security
+    assessment of <strong>{{ domain_name }}</strong>, covering {{ user_count }} user objects,
+    {{ group_count }} groups, and {{ computer_count }} computer objects. ADPathFinder enumerated
+    the domain's effective permissions, delegation configuration, and privileged-group structure,
+    then modeled the results as a directed graph to identify concrete escalation paths from
+    ordinary accounts to Domain Admins-equivalent privilege — not just isolated
+    misconfigurations in a list.
+  </p>
+  <div class="stat-row">
+    {% for sev in severity_order %}
+    <div class="stat-card">
+      <div class="n sev-{{ sev.value }}">{{ severity_counts.get(sev, 0) }}</div>
+      <div class="l">{{ sev.value }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="dist-chart">
+    {% for sev in severity_order %}
+    <div class="dist-row">
+      <div class="label sev-{{ sev.value }}">{{ sev.value }}</div>
+      <div class="bar-track">
+        <div class="bar-fill bg-{{ sev.value }}" style="width: {{ ((severity_counts.get(sev, 0) / max_severity_count) * 100) if max_severity_count else 0 }}%;"></div>
+      </div>
+      <div class="count">{{ severity_counts.get(sev, 0) }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="attack-paths">
+  <h2>Attack Paths</h2>
+  {% if attack_paths %}
+    {% for path in attack_paths %}
+    <div class="path-card">
+      <div class="path-head">
+        <div class="path-title">{{ path.source_name }} &rarr; {{ path.destination_name }}</div>
+        <div class="path-score sev-{{ path.severity.value }}">{{ path.severity.value }} &middot; {{ path.risk_score }}/100 &middot; {{ path.confidence.value }}</div>
+      </div>
+
+      <div class="path-diagram">
+        {% for hop in path.hops %}
+          <div class="path-node {{ 'source' if loop.first else '' }}">{{ hop.source_name }}</div>
+          <div class="path-arrow">
+            <span class="rel bg-{{ 'Critical' if hop.edge_type.value in ['GenericAll','DCSync','ForceChangePassword','Owns'] else ('High' if hop.edge_type.value in ['GenericWrite','WriteDacl','WriteOwner'] else 'Informational') }}">{{ hop.edge_type.value }}</span>
+            <div class="line"></div>
+          </div>
+          {% if loop.last %}<div class="path-node dest">{{ hop.target_name }}</div>{% endif %}
+        {% endfor %}
+      </div>
+
+      <ul class="path-evidence">
+        {% for hop in path.hops %}
+          <li><strong>{{ hop.source_name }} &rarr; {{ hop.target_name }}</strong> ({{ hop.edge_type.value }}, {{ hop.confidence.value }}): {{ hop.evidence }}</li>
+        {% endfor %}
+      </ul>
+
+      <div class="path-explanation">{{ path.explanation }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p>No attack paths were computed for this report run. Use <code>adpathfinder paths</code> for
+    a specific source/target pair, or re-run <code>report</code> with <code>--source</code> to
+    include reachability from a chosen starting identity.</p>
+  {% endif %}
+</section>
+
+<section id="remediation-priority">
+  <h2>Remediation Priority</h2>
+  {% if remediation_priority %}
+  <p>The Critical and High severity findings below represent the highest-value fixes — addressing
+  these first breaks the most attack paths per unit of remediation effort.</p>
+  <table class="remediation">
+    <thead><tr><th>Severity</th><th>Finding</th><th>Affected Object</th><th>Remediation</th></tr></thead>
+    <tbody>
+      {% for anchor, f in remediation_priority %}
+      <tr>
+        <td><span class="sev-pill bg-{{ f.severity.value }}">{{ f.severity.value }}</span></td>
+        <td><a href="#finding-{{ anchor }}">{{ f.title }}</a></td>
+        <td><code>{{ f.affected_object_name }}</code></td>
+        <td>{{ f.remediation }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No Critical or High severity findings were produced in this run.</p>
+  {% endif %}
+</section>
+
+<section id="findings">
+  <h2>Technical Findings</h2>
+  {% for anchor, finding in findings_with_anchors %}
+  <div class="finding-card {{ finding.severity.value }}" id="finding-{{ anchor }}">
+    <h3>{{ finding.title }}</h3>
+    <div class="badge-row">
+      <span class="badge sev-pill bg-{{ finding.severity.value }}">{{ finding.severity.value }}</span>
+      <span class="badge">Confidence: {{ finding.confidence.value }}</span>
+      {% if finding.cwe_reference %}<span class="badge">{{ finding.cwe_reference }}</span>{% endif %}
+      <span class="badge">{{ finding.detector }}</span>
+    </div>
+    <dl>
+      <dt>Affected object</dt>
+      <dd><code>{{ finding.affected_object_name }}</code> (<code>{{ finding.affected_object }}</code>)</dd>
+      <dt>Detection logic</dt>
+      <dd>{{ finding.detection_logic }}</dd>
+      <dt>Security impact</dt>
+      <dd>{{ finding.security_impact }}</dd>
+      <dt>Evidence</dt>
+      <dd>
+        <ul class="evidence">
+          {% for e in finding.evidence %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+      </dd>
+      <dt>Remediation</dt>
+      <dd>{{ finding.remediation }}</dd>
+    </dl>
+  </div>
+  {% else %}
+  <p>No findings were produced by this run.</p>
+  {% endfor %}
+</section>
+
+<section id="methodology" class="methodology">
+  <h2>Methodology &amp; Scoring</h2>
+  <p>
+    Findings are produced by independent, evidence-backed detectors — each one reads only the
+    specific LDAP attributes it documents and never infers a misconfiguration from absent data.
+    Attack paths are computed over a directed graph of confirmed directory relationships
+    (group membership, ACL grants, delegation configuration); a path is reported as a confirmed
+    escalation only when it contains a genuine privilege-granting relationship or direct
+    membership in a privileged group — paths built only from reachability through non-privileged
+    groups are explicitly labeled informational rather than presented as proven attack paths.
+  </p>
+  <p>
+    The numeric risk score (0–100) is an ADPathFinder-specific, documented heuristic — it is
+    <strong>not a CVSS score</strong>. It weights the single most dangerous relationship in a
+    path, gives partial credit to corroborating relationships, and penalizes longer paths (more
+    hops means more preconditions that must hold simultaneously). Full formula and worked
+    examples are in <code>docs/risk_scoring.md</code> in the project repository.
+  </p>
+</section>
+
+<section id="limitations" class="limitations">
+  <h2>Assessment Limitations</h2>
+  <ul>
+    {% for item in limitations %}<li>{{ item }}</li>{% endfor %}
+    {% for note in collection_notes %}<li>Collection note: {{ note }}</li>{% endfor %}
+  </ul>
+</section>
+
+</main>
+<footer>
+  Generated by ADPathFinder &middot; For authorized security assessment use only &middot;
+  Findings and attack paths are not a substitute for manual verification before remediation
+  action is taken, and this score is not a CVSS score.
+</footer>
+</body>
+</html>

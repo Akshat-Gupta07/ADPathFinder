@@ -1,0 +1,367 @@
+{
+  "collected_at": "2026-11-08T02:01:21.809907",
+  "domain": {
+    "object_type": "Domain",
+    "name": "lab.local",
+    "distinguished_name": "DC=lab,DC=local",
+    "domain_sid": null,
+    "domain_controllers": [
+      "CN=DC01,OU=Domain Controllers,DC=lab,DC=local"
+    ],
+    "functional_level": null,
+    "password_policy": {},
+    "acl": [
+      {
+        "trustee_sid": "S-1-5-21-1-2-3-3001",
+        "trustee_name": "backup_svc",
+        "rights": [
+          "DS-Replication-Get-Changes",
+          "DS-Replication-Get-Changes-All"
+        ],
+        "ace_type": "ALLOW",
+        "inherited": false,
+        "raw_attribute": null
+      }
+    ]
+  },
+  "users": [
+    {
+      "object_type": "User",
+      "sam_account_name": "admin1",
+      "distinguished_name": "CN=admin1,CN=Users,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-1000",
+      "display_name": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "admin_count": 1,
+      "service_principal_names": [],
+      "last_logon": null,
+      "password_last_set": null,
+      "member_of": [
+        "CN=Domain Admins,CN=Users,DC=lab,DC=local"
+      ],
+      "primary_group_id": 512,
+      "acl": [],
+      "msds_allowed_to_delegate_to": [],
+      "trusted_for_delegation": false,
+      "trusted_to_auth_for_delegation": false,
+      "does_not_require_preauth": false,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "User",
+      "sam_account_name": "lowpriv",
+      "distinguished_name": "CN=lowpriv,OU=Users,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-1001",
+      "display_name": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "admin_count": null,
+      "service_principal_names": [],
+      "last_logon": null,
+      "password_last_set": null,
+      "member_of": [
+        "CN=Help Desk,OU=Groups,DC=lab,DC=local",
+        "CN=Marketing,OU=Groups,DC=lab,DC=local"
+      ],
+      "primary_group_id": null,
+      "acl": [],
+      "msds_allowed_to_delegate_to": [],
+      "trusted_for_delegation": false,
+      "trusted_to_auth_for_delegation": false,
+      "does_not_require_preauth": false,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "User",
+      "sam_account_name": "svc_sql",
+      "distinguished_name": "CN=svc_sql,OU=Service,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-1002",
+      "display_name": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "admin_count": 1,
+      "service_principal_names": [
+        "MSSQLSvc/sql01.lab.local:1433"
+      ],
+      "last_logon": null,
+      "password_last_set": null,
+      "member_of": [
+        "CN=Domain Admins,CN=Users,DC=lab,DC=local"
+      ],
+      "primary_group_id": null,
+      "acl": [],
+      "msds_allowed_to_delegate_to": [],
+      "trusted_for_delegation": false,
+      "trusted_to_auth_for_delegation": false,
+      "does_not_require_preauth": false,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "User",
+      "sam_account_name": "legacy_svc",
+      "distinguished_name": "CN=legacy_svc,OU=Service,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-1003",
+      "display_name": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "admin_count": null,
+      "service_principal_names": [],
+      "last_logon": null,
+      "password_last_set": null,
+      "member_of": [],
+      "primary_group_id": null,
+      "acl": [],
+      "msds_allowed_to_delegate_to": [],
+      "trusted_for_delegation": false,
+      "trusted_to_auth_for_delegation": false,
+      "does_not_require_preauth": true,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "User",
+      "sam_account_name": "old_svc",
+      "distinguished_name": "CN=old_svc,OU=Service,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-1004",
+      "display_name": null,
+      "user_account_control": 0,
+      "enabled": false,
+      "admin_count": null,
+      "service_principal_names": [
+        "HTTP/old.lab.local"
+      ],
+      "last_logon": null,
+      "password_last_set": null,
+      "member_of": [],
+      "primary_group_id": null,
+      "acl": [],
+      "msds_allowed_to_delegate_to": [],
+      "trusted_for_delegation": false,
+      "trusted_to_auth_for_delegation": false,
+      "does_not_require_preauth": false,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "User",
+      "sam_account_name": "jsmith",
+      "distinguished_name": "CN=jsmith,OU=Users,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-1005",
+      "display_name": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "admin_count": null,
+      "service_principal_names": [],
+      "last_logon": null,
+      "password_last_set": null,
+      "member_of": [
+        "CN=Marketing,OU=Groups,DC=lab,DC=local"
+      ],
+      "primary_group_id": null,
+      "acl": [],
+      "msds_allowed_to_delegate_to": [],
+      "trusted_for_delegation": false,
+      "trusted_to_auth_for_delegation": false,
+      "does_not_require_preauth": false,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "User",
+      "sam_account_name": "stealth_admin",
+      "distinguished_name": "CN=stealth_admin,OU=Users,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-1006",
+      "display_name": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "admin_count": null,
+      "service_principal_names": [],
+      "last_logon": null,
+      "password_last_set": null,
+      "member_of": [],
+      "primary_group_id": 512,
+      "acl": [],
+      "msds_allowed_to_delegate_to": [],
+      "trusted_for_delegation": false,
+      "trusted_to_auth_for_delegation": false,
+      "does_not_require_preauth": false,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "User",
+      "sam_account_name": "normal_user",
+      "distinguished_name": "CN=normal_user,OU=Users,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-1007",
+      "display_name": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "admin_count": null,
+      "service_principal_names": [],
+      "last_logon": null,
+      "password_last_set": null,
+      "member_of": [],
+      "primary_group_id": 2002,
+      "acl": [],
+      "msds_allowed_to_delegate_to": [],
+      "trusted_for_delegation": false,
+      "trusted_to_auth_for_delegation": false,
+      "does_not_require_preauth": false,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "User",
+      "sam_account_name": "exec_assistant",
+      "distinguished_name": "CN=exec_assistant,OU=Users,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-1008",
+      "display_name": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "admin_count": null,
+      "service_principal_names": [],
+      "last_logon": null,
+      "password_last_set": null,
+      "member_of": [],
+      "primary_group_id": null,
+      "acl": [
+        {
+          "trustee_sid": "S-1-5-21-1-2-3-3003",
+          "trustee_name": "reset_bot",
+          "rights": [
+            "User-Force-Change-Password"
+          ],
+          "ace_type": "ALLOW",
+          "inherited": false,
+          "raw_attribute": null
+        }
+      ],
+      "msds_allowed_to_delegate_to": [],
+      "trusted_for_delegation": false,
+      "trusted_to_auth_for_delegation": false,
+      "does_not_require_preauth": false,
+      "extra_attributes": {}
+    }
+  ],
+  "groups": [
+    {
+      "object_type": "Group",
+      "name": "Domain Admins",
+      "distinguished_name": "CN=Domain Admins,CN=Users,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-512",
+      "members": [
+        "CN=admin1,CN=Users,DC=lab,DC=local"
+      ],
+      "acl": [
+        {
+          "trustee_sid": "S-1-5-21-1-2-3-2001",
+          "trustee_name": "Help Desk",
+          "rights": [
+            "GenericAll"
+          ],
+          "ace_type": "ALLOW",
+          "inherited": false,
+          "raw_attribute": null
+        }
+      ],
+      "is_privileged": true,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "Group",
+      "name": "Domain Controllers",
+      "distinguished_name": "CN=Domain Controllers,OU=Domain Controllers,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-516",
+      "members": [],
+      "acl": [
+        {
+          "trustee_sid": "S-1-5-21-1-2-3-3002",
+          "trustee_name": "helpdesk_owner",
+          "rights": [
+            "Owns"
+          ],
+          "ace_type": "ALLOW",
+          "inherited": false,
+          "raw_attribute": null
+        }
+      ],
+      "is_privileged": false,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "Group",
+      "name": "Help Desk",
+      "distinguished_name": "CN=Help Desk,OU=Groups,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-2001",
+      "members": [
+        "CN=lowpriv,OU=Users,DC=lab,DC=local"
+      ],
+      "acl": [],
+      "is_privileged": false,
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "Group",
+      "name": "Marketing",
+      "distinguished_name": "CN=Marketing,OU=Groups,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-2002",
+      "members": [
+        "CN=lowpriv,OU=Users,DC=lab,DC=local"
+      ],
+      "acl": [],
+      "is_privileged": false,
+      "extra_attributes": {}
+    }
+  ],
+  "computers": [
+    {
+      "object_type": "Computer",
+      "sam_account_name": "DC01$",
+      "distinguished_name": "CN=DC01,OU=Domain Controllers,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-2000",
+      "dns_hostname": null,
+      "operating_system": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "trusted_for_delegation": true,
+      "msds_allowed_to_delegate_to": [],
+      "msds_allowed_to_act_on_behalf_of_other_identity": [],
+      "is_domain_controller": true,
+      "last_logon": null,
+      "acl": [],
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "Computer",
+      "sam_account_name": "WEB01$",
+      "distinguished_name": "CN=WEB01,OU=Computers,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-2002",
+      "dns_hostname": null,
+      "operating_system": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "trusted_for_delegation": true,
+      "msds_allowed_to_delegate_to": [],
+      "msds_allowed_to_act_on_behalf_of_other_identity": [],
+      "is_domain_controller": false,
+      "last_logon": null,
+      "acl": [],
+      "extra_attributes": {}
+    },
+    {
+      "object_type": "Computer",
+      "sam_account_name": "WKSTN01$",
+      "distinguished_name": "CN=WKSTN01,OU=Computers,DC=lab,DC=local",
+      "sid": "S-1-5-21-1-2-3-2003",
+      "dns_hostname": null,
+      "operating_system": null,
+      "user_account_control": 0,
+      "enabled": true,
+      "trusted_for_delegation": false,
+      "msds_allowed_to_delegate_to": [],
+      "msds_allowed_to_act_on_behalf_of_other_identity": [],
+      "is_domain_controller": false,
+      "last_logon": null,
+      "acl": [],
+      "extra_attributes": {}
+    }
+  ],
+  "ous": [],
+  "collection_notes": []
+}
